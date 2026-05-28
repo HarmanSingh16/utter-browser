@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utter Browser</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="browser-shell">
+      <form class="toolbar" id="toolbar">
+        <button type="button" id="back" title="Back">Back</button>
+        <button type="button" id="forward" title="Forward">Forward</button>
+        <button type="button" id="reload" title="Reload">Reload</button>
+        <input id="address" aria-label="Address" autocomplete="off" spellcheck="false" value="https://www.google.com" />
+        <button type="submit">Go</button>
+        <button type="button" id="open-sidebar" title="Open AI agent sidebar" hidden>Agent</button>
+        <span class="status" id="status"></span>
+      </form>
+
+      <div class="content-area">
+        <webview id="browser" src="https://www.google.com" allowpopups></webview>
+
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+            <h2>Agent</h2>
+            <button type="button" class="close-sidebar" id="close-sidebar" title="Close sidebar">×</button>
+          </div>
+          <div class="sidebar-content">
+            <div class="prompt-section">
+              <label for="agent-prompt">Instruction</label>
+              <textarea id="agent-prompt" placeholder="Enter instruction for the agent..."></textarea>
+              <div class="prompt-actions">
+                <button type="button" id="log-tree">Log Tree</button>
+                <button type="button" id="run-agent" disabled>Run</button>
+                <button type="button" id="stop-agent" disabled>Stop</button>
+              </div>
+            </div>
+
+            <div class="status-section">
+              <h3>Status</h3>
+              <div class="agent-status" id="agent-status">Idle</div>
+              <label class="mode-label" for="approval-mode">Mode</label>
+              <select id="approval-mode" class="approval-mode">
+                <option value="auto">Auto browse</option>
+                <option value="manual">Manual approval</option>
+              </select>
+            </div>
+
+            <div class="planned-actions-section" id="planned-section" hidden>
+              <h3>Planned Actions</h3>
+              <div class="planned-actions-list" id="planned-actions-list"></div>
+              <div class="planned-meta" id="planned-meta"></div>
+              <div class="planned-controls">
+                <button type="button" id="run-plan" disabled>Run Planned Actions</button>
+                <button type="button" id="clear-plan">Clear Plan</button>
+              </div>
+            </div>
+
+            <div class="action-log-section">
+              <h3>Action Log</h3>
+              <div class="action-log" id="action-log"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
